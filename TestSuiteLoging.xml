@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="All Test Suite" verbose="1">
+    <test name="Step1_AdminLogin" preserve-order="true">
+        <classes>
+            <class name="Login.AdminLogin">
+                <methods>
+                    <include name="adminLogin_matrix"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Step2_MakerLogin" preserve-order="true">
+        <classes>
+            <class name="Login.CheckerLogin">
+                <methods>
+                    <include name="checkerLogin_matrix"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Step3_CheckerLogin" preserve-order="true">
+        <classes>
+            <class name="Login.CheckerLogin">
+                <methods>
+                    <include name="checkerLogin_matrix"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Step4_ApproverLogin" preserve-order="true">
+        <classes>
+            <class name="Login.ApproverLogin">
+                <methods>
+                    <include name="approverLogin_matrix"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Step5_RegisterBusinessAdministrator" preserve-order="true">
+        <classes>
+            <class name="ActiveDirectory.RegisterBusinessAdministrator">
+                <methods>
+                    <include name="registerBusinessAdministrator_createsRow_and_showsSuccessToast"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Step6_AdminUsersTests" preserve-order="true">
+        <classes>
+            <class name="AdminPage.AdminUsersTests">
+                <methods>
+                    <include name="register_Business_Maker_shows_success_toast"/>
+                    <include name="register_Business_Checker_shows_success_toast"/>
+                    <include name="register_Business_Approver_shows_success_toast"/>
+                </methods>
+
+            </class>
+        </classes>
+    </test>
+
+    <test name="Step7_DuplicateUserTests" preserve-order="true">
+        <classes>
+            <class name="AdminPage.DuplicateUserTests">
+                <methods>
+                    <include name="duplicate_user_shows_error_banner"/>
+                </methods>
+
+            </class>
+        </classes>
+    </test>
+
+    <test name="Step8_DeleteInvitationTest" preserve-order="true">
+        <classes>
+            <class name="AdminPage.DeleteInvitationTest">
+                <methods>
+                    <include name="deleteInvitation_Row7_Succeeds"/>
+                </methods>
+
+            </class>
+        </classes>
+    </test>
+</suite>
