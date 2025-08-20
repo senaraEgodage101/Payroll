@@ -1,3 +1,4 @@
+<!--
 <?xml version="1.0" encoding="UTF-8"?>
 <suite name="All Test Suite" verbose="1">
     <test name="Step1_AdminLogin" preserve-order="true">
@@ -79,4 +80,38 @@
             </class>
         </classes>
     </test>
+
+    <test name="Step9_MakerUploadTest" preserve-order="true">
+        <classes>
+            <class name="MakerPage.UploadFiles">
+                <methods>
+                    <include name="uploadProcess"/>
+                </methods>
+
+            </class>
+        </classes>
+    </test>
+
+    <test name="Step10_CheckerApprove" preserve-order="true">
+    <classes>
+        <class name="CheckerPage.CheckerApproval">
+            <methods>
+                <include name="paymentProceed"/>
+            </methods>
+
+        </class>
+    </classes>
+</test>
+
+    <test name="Step11_ApproverApprove" preserve-order="true">
+        <classes>
+            <class name="ApproverPage.ApproverApproval">
+                <methods>
+                    <include name="paymentApproval"/>
+                </methods>
+
+            </class>
+        </classes>
+    </test>
 </suite>
+-->

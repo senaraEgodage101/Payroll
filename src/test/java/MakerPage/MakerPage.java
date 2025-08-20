@@ -33,13 +33,22 @@ public class MakerPage extends TestBase {
     private static final By DATE_PICKER_POP = By.xpath("//*[ @role='dialog' or contains(@class,'popover') or contains(@class,'datepicker')]");
     private static final By DATE_PICKER_CONTAINER = By.cssSelector(".react-datepicker");
     protected static final By SUBMIT_BTN = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/button");
+    protected static final By PAYMENT_SUMMARY_BTN = By.xpath("//*[@id='root']/div/div[1]/a[2]/div/p");
+    protected static final By PAYMENT_SUMMARY_DASHBOARD = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/p");
+
     @BeforeMethod
     public void openAndLoginAsAdmin() {
-        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(360));
         driver.get(BASE_URL);
         type(USERNAME, ADMIN_EMAIL);
         type(PASSWORD, ADMIN_PASS);
         click(SIGN_IN);
+    }
+
+    public void redirectPaymentSummary() {
+        WebElement summary = wait.until(ExpectedConditions.elementToBeClickable(PAYMENT_SUMMARY_BTN));
+            summary.click();
+
     }
 
     protected void type(By locator, String value) {
@@ -100,65 +109,6 @@ public class MakerPage extends TestBase {
                 "Unexpected success message: " + toastText);
     }
 
-    /*  private void waitUntilInputHasFile(WebElement input, String expectedFileName, long timeoutSec) {
-        new WebDriverWait(driver, Duration.ofSeconds(timeoutSec)).until(d -> {
-            Object name = ((JavascriptExecutor) d).executeScript(
-                    "var i=arguments[0]; return (i && i.files && i.files.length) ? i.files[0].name : null;", input);
-            return expectedFileName.equalsIgnoreCase(String.valueOf(name));
-        });
-    }
-
-    private void waitForToastOrFilename(String fileName, WebElement input) {
-        // Case-insensitive match for “uploaded” or “success” in any toast/alert
-        By toast = By.xpath(
-                "//*[(@role='alert' or @role='status' or contains(@class,'toast') or contains(@class,'chakra-alert'))]" +
-                        "[contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'upload') or " +
-                        " contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'success')]"
-        );
-        try {
-            new WebDriverWait(driver, Duration.ofSeconds(5))
-                    .until(ExpectedConditions.visibilityOfElementLocated(toast));
-        } catch (TimeoutException ignore) {
-            // Fallback: filename visible somewhere near the dropzone/input
-            By filenameNear = By.xpath("//*[contains(normalize-space(.),'" + fileName + "')]");
-            new WebDriverWait(driver, Duration.ofSeconds(10))
-                    .until(ExpectedConditions.visibilityOfElementLocated(filenameNear));
-        }
-    }
-
-
-
-  private void uploadFile(By dropzone, By fileInput, String path) {
-        // Click dropzone to open OS dialog
-        click(dropzone);
-        try { Thread.sleep(600); } catch (InterruptedException ignored) {}
-
-        // Put absolute path on clipboard
-        String abs = java.nio.file.Paths.get(path).toAbsolutePath().toString();
-        java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
-                .setContents(new java.awt.datatransfer.StringSelection(abs), null);
-
-        // Paste + Enter
-        try {
-            java.awt.Robot rb = new java.awt.Robot();
-            rb.setAutoDelay(120);
-            rb.keyPress(java.awt.event.KeyEvent.VK_CONTROL); rb.keyPress(java.awt.event.KeyEvent.VK_V);
-            rb.keyRelease(java.awt.event.KeyEvent.VK_V);     rb.keyRelease(java.awt.event.KeyEvent.VK_CONTROL);
-            rb.keyPress(java.awt.event.KeyEvent.VK_ENTER);   rb.keyRelease(java.awt.event.KeyEvent.VK_ENTER);
-        } catch (java.awt.AWTException e) {
-            throw new RuntimeException(e);
-        }
-
-        // Wait until the hidden input actually has the file
-        WebElement input = new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.presenceOfElementLocated(fileInput));
-        String fileName = java.nio.file.Paths.get(abs).getFileName().toString();
-        waitUntilInputHasFile(input, fileName, 10);
-
-        // Then wait for either toast or filename visible in UI
-        waitForToastOrFilename(fileName, input);
-    }
-*/
 
     // Open the date picker (click SVG; JS fallback if needed)
     public void openCalendar() {

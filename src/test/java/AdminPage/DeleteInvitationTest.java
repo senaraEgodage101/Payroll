@@ -20,7 +20,7 @@ public class DeleteInvitationTest extends TestBase {
     private static final By PASSWORD = By.id("password");
     private static final By SIGN_IN  = By.id("sign-in-button");
     private static final By DELETE_BTN = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/div[3]/table/tbody/tr[1]/td[6]/button");
-    private static final By CONFIRM_BTN = By.xpath("//*[@id='chakra-modal-31']/footer/button[2]");
+    private static final By CONFIRM_BTN = By.xpath("//footer//button[normalize-space()='Confirm']");
     private static final By SUCCESS_TOAST = By.xpath("//*[@id='toast-1-title']");
     private static final By ROW = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/div[3]/table/tbody/tr[1]");
     private static final By ACTIVATION_PENDING_TABLE = By.xpath("//*[@id='root']/div/div[1]/a[2]/div/p");

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="All Test Suite" verbose="1">
+    <test name="Step1_RegisterBusinessAdministrator" preserve-order="true">
+        <classes>
+            <class name="ActiveDirectory.RegisterBusinessAdministrator">
+                <methods>
+                    <include name="registerBusinessAdministrator_createsRow_and_showsSuccessToast"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Step2_AdminUsersTests" preserve-order="true">
+        <classes>
+            <class name="AdminPage.AdminUsersTests">
+                <methods>
+                    <include name="register_Business_Maker_shows_success_toast"/>
+                    <include name="register_Business_Checker_shows_success_toast"/>
+                    <include name="register_Business_Approver_shows_success_toast"/>
+                </methods>
+
+            </class>
+        </classes>
+    </test>
+
+    <test name="Step3_MakerLogin_And_Upload_Files" preserve-order="true">
+        <classes>
+            <class name="MakerPage.UploadFiles">
+                <methods>
+                    <include name="uploadProcess"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Step4_Checker_Approve_And_Reject" preserve-order="true">
+        <classes>
+            <class name="CheckerPage.CheckerApproval">
+                <methods>
+                    <include name="paymentProceed"/>
+                    <include name="paymentReject"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+
+    <test name="Step5_Approver_Approve_And_Reject" preserve-order="true">
+        <classes>
+            <class name="ApproverPage.ApproverApproval">
+                <methods>
+                    <include name="paymentApproval"/>
+                    <include name="paymentReject"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+
+    <test name="Step6_PaymentOps_Approve_And_Reject" preserve-order="true">
+        <classes>
+            <class name="ActiveDirectory.PaymentProcess">
+                <methods>
+                    <include name="paymentProcess"/>
+                    <include name="paymentReject"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+
+    <test name="Validation_Scenarios_1_Delete_User" preserve-order="true">
+        <classes>
+            <class name="AdminPage.DeleteInvitationTest">
+                <methods>
+                    <include name="deleteInvitation_Row7_Succeeds"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Validation_Scenarios_2_Duplicate_Users" preserve-order="true">
+        <classes>
+            <class name="AdminPage.DuplicateUserTests">
+                <methods>
+                    <include name="duplicate_user_shows_error_banner"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Validation_Scenarios_3_User_Count" preserve-order="true">
+        <classes>
+            <class name="AdminPage.DuplicateUserTests">
+                <methods>
+                    <include name="CheckUsersLimit"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Error_Scenario_Step1_AdminLogin" preserve-order="true">
+        <classes>
+            <class name="Login.AdminLogin">
+                <methods>
+                    <include name="invalidAdminUser"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Error_Scenario_Step2_MakerLogin" preserve-order="true">
+        <classes>
+            <class name="Login.MakerLogin">
+                <methods>
+                    <include name="invalidMakerLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Error_Scenario_Step3_CheckerLogin" preserve-order="true">
+        <classes>
+            <class name="Login.CheckerLogin">
+                <methods>
+                    <include name="invalidCheckerLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Error_Scenario_Step4_ApproverLogin" preserve-order="true">
+        <classes>
+            <class name="Login.ApproverLogin">
+                <methods>
+                    <include name="invalidApproverLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

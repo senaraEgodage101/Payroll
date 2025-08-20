@@ -20,9 +20,9 @@ public class TestBase {
         driver.manage().window().maximize();
     }
 
-   /* @AfterMethod
+   @AfterMethod
     public void tearDown() {
 
         if (driver != null) driver.quit();
-    }*/
+    }
 }

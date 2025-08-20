@@ -32,8 +32,8 @@ public class CheckerPage extends TestBase {
 
     public void loginChecker() {
         // 1) Get values from config.properties
-        String checkerUser = ConfigReader.get("validMaker2.username");
-        String checkerPass = ConfigReader.get("validMaker2.password");
+        String checkerUser = ConfigReader.get("validChecker2.username");
+        String checkerPass = ConfigReader.get("validChecker2.password");
         String loginUrl    = ConfigReader.get("base.url"); // adjust if you have a separate login URL
 
         // 2) Open login page

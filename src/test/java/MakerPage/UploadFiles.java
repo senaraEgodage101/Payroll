@@ -1,19 +1,32 @@
 package MakerPage;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class UploadFiles extends MakerPage {
 
+    private static final By PENDING = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/h2");
+    private static final By PAYMENT_SUMMARY_BTN = By.xpath("//*[@id='root']/div/div[1]/a[2]/div/p");
+
+    private WebDriverWait getWait(long seconds) {
+        return new WebDriverWait(driver, Duration.ofSeconds(seconds));
+    }
+
     @Test(priority = 1)
     public void uploadPayroll() {
-        String path = "D:\\101Digital\\Payroll Project\\Test Files\\GOT_HEM21_PREPAID_DISBURSEMENT_20250814.csv";
+        String path = "D:\\101Digital\\Payroll Project\\Test Files\\GOT_HEM21_PREPAID_DISBURSEMENT_20250826.csv";
         fileUploadTest(path,"payroll");
     }
 
     @Test(priority = 2)
     public void uploadPrefund() {
-        String path = "D:\\101Digital\\Payroll Project\\Test Files\\PREFUND_GOT_HEM21_PREPAID_DISBURSEMENT_20250814.jpg";
+        String path = "D:\\101Digital\\Payroll Project\\Test Files\\PREFUND_GOT_HEM21_PREPAID_DISBURSEMENT_20250826.jpg";
         fileUploadTest(path,"prefund");
     }
 
@@ -40,8 +53,8 @@ public class UploadFiles extends MakerPage {
 
     @Test
     public void uploadProcess() {
-        String payroll = "D:\\101Digital\\Payroll Project\\Test Files\\GOT_HEM21_PREPAID_DISBURSEMENT_20250816.csv";
-        String prefund = "D:\\101Digital\\Payroll Project\\Test Files\\PREFUND_GOT_HEM21_PREPAID_DISBURSEMENT_20250816.jpg";
+        String payroll = "D:\\101Digital\\Payroll Project\\Test Files\\GOT_HEM21_PREPAID_DISBURSEMENT_20251009.csv";
+        String prefund = "D:\\101Digital\\Payroll Project\\Test Files\\PREFUND_GOT_HEM21_PREPAID_DISBURSEMENT_20251009.jpg";
 
         // 1) upload payroll CSV
         fileUploadTest(payroll, "payroll");
@@ -52,13 +65,25 @@ public class UploadFiles extends MakerPage {
 
         //3)Select date
         openCalendar();
-        int day = 16;
+        int day = 27;
         selectDay(day);
         assertDateInputUpdated(day);
 
+        wait.until(ExpectedConditions.visibilityOfElementLocated(SUBMIT_BTN));
         click(SUBMIT_BTN);
-        assertPendingApprovalPage("GOT_HEM21_PREPAID_DISBURSEMENT_20250816.csv", "PREFUND_GOT_HEM21_PREPAID_DISBURSEMENT_20250816.jpg", "August 16, 2025"
+        assertPendingApprovalPage("GOT_HEM21_PREPAID_DISBURSEMENT_20251009.csv", "PREFUND_GOT_HEM21_PREPAID_DISBURSEMENT_20251009.jpg", "August 27, 2025"
         );
+
+
+
+        getWait(30).until(ExpectedConditions.visibilityOfElementLocated(PENDING));
+        String pending = driver.findElement(PENDING).getText().trim();
+        Assert.assertEquals(pending, "This payroll is pending approval.", "Detail header mismatch");
+
+        WebElement summary = getWait(20).until(ExpectedConditions.elementToBeClickable(PAYMENT_SUMMARY_BTN));
+
+        summary.click();
+        getWait(20).until(ExpectedConditions.visibilityOfElementLocated(PAYMENT_SUMMARY_DASHBOARD));
     }
 
 

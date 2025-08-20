@@ -1,14 +1,18 @@
+
 package AdminPage;
 
 import Login.ConfigReader;
 import Login.TestBase;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import java.util.List;
 
 import java.time.Duration;
 
@@ -16,18 +20,18 @@ public class BlockUserTest extends TestBase {
 
     private WebDriverWait wait;
     private static final String BASE_URL    = ConfigReader.get("base.url");
-    private static final String ADMIN_EMAIL = ConfigReader.get("admin.email");
-    private static final String ADMIN_PASS  = ConfigReader.get("admin.password");
+    private static final String ADMIN_EMAIL = ConfigReader.get("block.username");
+    private static final String ADMIN_PASS  = ConfigReader.get("block.password");
     private static final By USERNAME = By.id("usernameUserInput");
     private static final By PASSWORD = By.id("password");
     private static final By SIGN_IN  = By.id("sign-in-button");
+
     // ---------------- Locators (as provided) ----------------
     private static final By BLOCK_BTN = By.xpath("//*[@id=\"root\"]/div/div[3]/div/div/div/div/div[3]/table/tbody/tr[1]/td[6]/button");
-    private static final By CONFIRM_BTN = By.xpath("//*[@id='chakra-modal-16']/footer/button[2]");
-    private static final By SUCCESS_TOAST = By.xpath("//*[@id='toast-4-title']");
-    private static final By ROW = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/div[3]/table/tbody/tr[1]");
     private static final By ACTIVATIVE_TABLE = By.xpath("//*[@id=\"root\"]/div/div[3]/div/div/div/div/div[1]/p");
-    private static final String EXPECTED_SUCCESS_TEXT = "User blocked successfully.";
+    private static final By CONFIRM_BTN = By.xpath("//footer//button[normalize-space()='Confirm']");
+    private static final By BLOCK_MSG = By.xpath("//*[@id=\"toast-1-title\"]");
+
 
     @BeforeMethod
     public void openAndLogin() {
@@ -42,6 +46,16 @@ public class BlockUserTest extends TestBase {
         clickAndPause(ACTIVATIVE_TABLE);
         wait.until(ExpectedConditions.visibilityOfElementLocated(ACTIVATIVE_TABLE));
     }
+
+    private static final By TABLE_ROWS = By.xpath("//*[@id='root']//table/tbody/tr");
+
+    // Index of the "Action" column (6th in your case, 1-based)
+    private static final int ACTION_COL_INDEX = 6;
+
+    protected WebDriverWait getWait(int seconds) {
+        return new WebDriverWait(driver, Duration.ofSeconds(seconds));
+    }
+
 
     private void clickAndPause(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
@@ -67,38 +81,63 @@ public class BlockUserTest extends TestBase {
     }
 
     // ---------------- Test ----------------
-    @Test
-    public void deleteInvitation_Row7_Succeeds() {
+    @Test(description = "Block User.")
+    public void blockUser() {
+        List<WebElement> rows = getWait(30).until(ExpectedConditions.visibilityOfAllElementsLocatedBy(TABLE_ROWS));
 
-        WebElement row7Before = waitVisible(ROW);
+        for (int i = 1; i <= rows.size(); i++) {
+            // XPath for the button in the 6th column of row[i]
+            By buttonLocator = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/div[3]/table/tbody/tr[" + i + "]/td[6]/button");
 
-        // 1) Click delete on row
-        click(BLOCK_BTN);
+            WebElement button = driver.findElement(buttonLocator);
+            String btnText = button.getText().trim();
 
-
-        // Wait for the modal confirm button to be visible and clickable
-        WebElement confirmButton = wait.until(ExpectedConditions.elementToBeClickable(CONFIRM_BTN));
-        confirmButton.click();
-
-
-        // Wait until the success toast element is visible (displayed on screen)
-        WebElement toastElement = wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_TOAST));
-
-// Assert it is displayed before reading text
-        Assert.assertTrue(toastElement.isDisplayed(), "Success toast is not displayed.");
-
-// Now get the text and assert
-        String toastText = toastElement.getText().trim();
-        Assert.assertEquals(toastText, EXPECTED_SUCCESS_TEXT, "Success toast mismatch.");
+            if (btnText.equalsIgnoreCase("Block")) {
+                click(buttonLocator);
+                click(CONFIRM_BTN);
+                wait.until(ExpectedConditions.visibilityOfElementLocated(BLOCK_MSG));
+                String actual = driver.findElement(BLOCK_MSG).getText().trim();
+                Assert.assertEquals(actual, "User blocked successfully.");
+                System.out.println("Clicked Block button at row: " + i);
+                break; // remove this if you want to click all "Block" buttons
+            }
 
 
-        // 5) Verify the deleted row is removed (original DOM node becomes stale)
-        /*boolean stale = wait.until(ExpectedConditions.stalenessOf(row7Before));
-        Assert.assertTrue(stale, "Row 7 element is still present after deletion.");*/
+        }
+
     }
-   private void sleep(long ms) {
+
+
+    @Test(description = "Block User.")
+    public void unblockUser() {
+        List<WebElement> rows = getWait(30).until(ExpectedConditions.visibilityOfAllElementsLocatedBy(TABLE_ROWS));
+
+        for (int i = 1; i <= rows.size(); i++) {
+            // XPath for the button in the 6th column of row[i]
+            By buttonLocator = By.xpath("//*[@id='root']/div/div[3]/div/div/div/div/div[3]/table/tbody/tr[" + i + "]/td[6]/button");
+
+            WebElement button = driver.findElement(buttonLocator);
+            String btnText = button.getText().trim();
+
+            if (btnText.equalsIgnoreCase("Unblock")) {
+                click(buttonLocator);
+                click(CONFIRM_BTN);
+                wait.until(ExpectedConditions.visibilityOfElementLocated(BLOCK_MSG));
+                String actual = driver.findElement(BLOCK_MSG).getText().trim();
+                Assert.assertEquals(actual, "User unblocked successfully.");
+                System.out.println("Clicked Block button at row: " + i);
+                break; // remove this if you want to click all "Block" buttons
+            }
+
+
+        }
+
+    }
+
+    private void sleep(long ms) {
         try { Thread.sleep(ms); } catch (InterruptedException ignored) {}
     }
 }
+
 
 
